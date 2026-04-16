@@ -29,7 +29,16 @@ else
                 <tr>
                     <td>@ticket.Id</td>
                     <td>@ticket.Titulo</td>
-                    <td>@ticket.Estado</td>
+                    <td>
+                        @if (ticket.Estado == "ABIERTO")
+                        {
+                            <span class="badge bg-warning text-dark">ABIERTO</span>
+                        }
+                        else if (ticket.Estado == "TERMINADO")
+                        {
+                            <span class="badge bg-success">TERMINADO</span>
+                        }
+                    </td>
                 </tr>
             }
         </tbody>
