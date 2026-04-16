@@ -1,0 +1,46 @@
+﻿@page "/tickets"
+@using Tickets.Application.DTOs
+@using Tickets.Application.Interfaces
+@inject ITicketService TicketService
+
+<h3>Listado de Tickets</h3>
+
+@if (tickets == null)
+{
+    <p>Cargando...</p>
+}
+else if (!tickets.Any())
+{
+    <p>No hay tickets.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Título</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var ticket in tickets)
+            {
+                <tr>
+                    <td>@ticket.Id</td>
+                    <td>@ticket.Titulo</td>
+                    <td>@ticket.Estado</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<TicketDto>? tickets;
+
+    protected override async Task OnInitializedAsync()
+    {
+        tickets = await TicketService.ObtenerTicketsAsync();
+    }
+}
